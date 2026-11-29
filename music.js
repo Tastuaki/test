@@ -39,11 +39,16 @@ function get_index(){
           lname[n] = lname[n].replace("undefined","");
           lname[n] = lname[n].slice(0,-1);
           lname[n] = encodeURIComponent(lname[n])
+          if (params.get('list') == lname[n]){
+            get_list(n)
+          }
           n += 1
         }
         i += 1
         if(i == ll){
-          get_list(0)
+          if (fname.length == null){
+            get_list(0)
+          }
           break
         }
       }
@@ -686,5 +691,27 @@ function keydown_ivent(e) {
         }
         break;
     }
+  }
+}
+
+//URLコピー
+urlcopy.addEventListener('click', () => url_copy())
+
+function url_copy(){
+  if(!music.ended){
+    make_url(cnt)
+  }
+}
+
+function make_url(mcnt){
+  copyToClipboard(location.origin+location.pathname+'?list='+lsig+'&mcnt='+mcnt+'&mname='+fname[mcnt])
+}
+
+async function copyToClipboard(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    console.log('コピーしました:', text);
+  } catch (err) {
+    console.error('コピーに失敗しました:', err);
   }
 }
