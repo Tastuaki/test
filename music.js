@@ -37,10 +37,10 @@ function get_index(){
         lname[n] = encodeURIComponent(lname[n])
         n += 1
         if(n == ll){
-          if (params.get('list') == null && ll <= parseInt(params.get('list'))){
-            get_list(0)
-          } else {
+          if (params.get('list') && ll > parseInt(params.get('list'))){
             get_list(parseInt(params.get('list')))
+          } else {
+            get_list(0)
           }
           break
         }
@@ -186,7 +186,7 @@ const urlcopy = document.getElementById('url_copy')
 if (params.get('mcnt') != null && params.get('list') != null)
 {
   if (fname.length > parseInt(params.get('mcnt'))){
-    if (params.get('mname') == null || params.get('mname') == musictitle[params.get('mcnt')]) {
+    if (params.get('mname') && params.get('mname') == musictitle[parseInt(params.get('mcnt'))]) {
         cnt = parseInt(params.get('mcnt'))
         play_music()
     }
