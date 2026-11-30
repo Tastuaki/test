@@ -37,7 +37,7 @@ function get_index(){
         lname[n] = encodeURIComponent(lname[n])
         n += 1
         if(n == ll){
-          if (params.get('list') == null && params.get('list')){
+          if (params.get('list') == null && ll > params.get('list')){
             get_list(0)
           } else {
             get_list(parseInt(params.get('list')))
