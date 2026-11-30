@@ -39,7 +39,7 @@ function get_index(){
           lname[n] = lname[n].replace("undefined","");
           lname[n] = lname[n].slice(0,-1);
           lname[n] = encodeURIComponent(lname[n])
-          if (params.get('list') == lname[n]){
+          if (params.get('list') == n){
             get_list(n)
           }
           n += 1
@@ -711,8 +711,8 @@ function make_url(mcnt){
 async function copyToClipboard(text) {
   try {
     await navigator.clipboard.writeText(text);
-    console.log('コピーしました:', text);
+    alert('URLをコピーしました:', text);
   } catch (err) {
-    console.error('コピーに失敗しました:', err);
+    alert('URLのコピーに失敗しました:', err);
   }
 }
