@@ -34,18 +34,15 @@ function get_index(){
       listtext = this.responseText.split('\n')
       var ll = listtext.length
       while(true){
-        lname[n] += listtext[i];
-        if(lname[n].includes("\n")){
-          lname[n] = lname[n].replace("undefined","");
-          lname[n] = lname[n].slice(0,-1);
-          lname[n] = encodeURIComponent(lname[n])
-          if (params.get('list') == n){
-            get_list(n)
-          }
-          n += 1
+        lname[n] += listtext[n];
+        lname[n] = lname[n].replace("undefined","");
+        lname[n] = lname[n].slice(0,-1);
+        lname[n] = encodeURIComponent(lname[n])
+        if (params.get('list') == n){
+          get_list(n)
         }
-        i += 1
-        if(i == ll){
+        n += 1
+        if(n == ll){
           break
         }
       }
@@ -141,7 +138,7 @@ function get_list(c){
 
 function make_list(sig){
   let i = 0;
-  
+
   if(fname.length == 1){
     get_list(0)
   }
