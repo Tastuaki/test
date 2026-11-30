@@ -37,7 +37,7 @@ function get_index(){
         lname[n] = encodeURIComponent(lname[n])
         n += 1
         if(n == ll){
-          if (params.get('list') == null && ll > params.get('list')){
+          if (params.get('list') == null && ll <= parseInt(params.get('list'))){
             get_list(0)
           } else {
             get_list(parseInt(params.get('list')))
@@ -185,9 +185,9 @@ const urlcopy = document.getElementById('url_copy')
 //クエリパラメータ指定再生
 if (params.get('mcnt') != null && params.get('list') != null)
 {
-  if (fname.length > params.get('mcnt')){
+  if (fname.length > parseInt(params.get('mcnt'))){
     if (params.get('mname') == null || params.get('mname') == musictitle[params.get('mcnt')]) {
-        cnt = params.get('mcnt')
+        cnt = parseInt(params.get('mcnt'))
         play_music()
     }
   }
