@@ -28,15 +28,12 @@ function get_index(){
   xhr.send();
   let i = 0;
   let n = 0;
-  var listtext = [""]
   xhr.onreadystatechange = function() {
     if( xhr.readyState === 4 && xhr.status === 200) {
-      listtext = this.responseText.split('\n')
-      var ll = listtext.length
+      lname = this.responseText.split('\n')
+      var ll = lname.length
       while(true){
-        lname[n] += listtext[n];
         lname[n] = lname[n].replace("undefined","");
-        lname[n] = lname[n].slice(0,-1);
         lname[n] = encodeURIComponent(lname[n])
         if (params.get('list') == n){
           get_list(n)
