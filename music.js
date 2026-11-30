@@ -46,7 +46,7 @@ function get_index(){
         }
         i += 1
         if(i == ll){
-          if (fname.length == null){
+          if (fname.length == 1){
             get_list(0)
           }
           break
