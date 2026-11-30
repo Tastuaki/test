@@ -186,7 +186,7 @@ const ran = document.getElementById('rand');
 const list = document.getElementById('on_list');
 const lists = document.getElementById('lists')
 const but = document.getElementById('buttons')
-const urlcopy = document.getElementById('url_copv')
+const urlcopy = document.getElementById('url_copy')
 function slide_list(b,list,data){
   let i = 0
   if(b > 0){
