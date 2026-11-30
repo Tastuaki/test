@@ -30,17 +30,17 @@ function get_index(){
   let n = 0;
   xhr.onreadystatechange = function() {
     if( xhr.readyState === 4 && xhr.status === 200) {
-      lname = this.responseText.split('\n')
+      lname = this.responseText.split('\n').filter(item => item !== "")
       var ll = lname.length
       while(true){
         lname[n] = lname[n].replace("undefined","");
         lname[n] = encodeURIComponent(lname[n])
         n += 1
         if(n == ll){
-          if (params.get('list') == null){
+          if (params.get('list') == null && params.get('list')){
             get_list(0)
           } else {
-            get_list(params.get('list'))
+            get_list(parseInt(params.get('list')))
           }
           break
         }
