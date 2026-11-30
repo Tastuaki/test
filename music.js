@@ -60,12 +60,11 @@ function get_list(c){
       let j = 0;
       var sig = 0;
       var dsig = 0;
-      var l = data.length;
-      fname.length = 0
+      var l = fname.length;
       titletext.length = 0
       animetitle.length = 0
       musictitle.length = 0
-      for(let n = 0; n < ll; n++){
+      for(let n = 0; n < l; n++){
         fname[n] = fname[n].replace("undefined","");
         titletext[n] = fname[n]
         for(j=0; j < btext.length; j++){
