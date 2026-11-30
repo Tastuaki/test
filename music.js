@@ -31,7 +31,7 @@ function get_index(){
   var listtext = [""]
   xhr.onreadystatechange = function() {
     if( xhr.readyState === 4 && xhr.status === 200) {
-      listtext = this.responseText;
+      listtext = this.responseText.split('\n')
       var ll = listtext.length
       while(true){
         lname[n] += listtext[i];
@@ -46,9 +46,6 @@ function get_index(){
         }
         i += 1
         if(i == ll){
-          if (fname.length == 1){
-            get_list(0)
-          }
           break
         }
       }
@@ -144,6 +141,11 @@ function get_list(c){
 
 function make_list(sig){
   let i = 0;
+  
+  if(fname.length == 1){
+    get_list(0)
+  }
+
   if(sig == -1){
     mlist.innerHTML = "";
     for(;i < fname.length;i++){
@@ -711,8 +713,10 @@ function keydown_ivent(e) {
 urlcopy.addEventListener('click', () => url_copy())
 
 function url_copy(){
-  if(!music.ended){
+  if(!music.ended || music.src != null){
     make_url(cnt)
+  } else {
+    alert('曲が選択されていません')
   }
 }
 
