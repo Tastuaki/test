@@ -35,11 +35,13 @@ function get_index(){
       while(true){
         lname[n] = lname[n].replace("undefined","");
         lname[n] = encodeURIComponent(lname[n])
-        if (params.get('list') == n){
-          get_list(n)
-        }
         n += 1
         if(n == ll){
+          if (params.get('list') == null){
+            get_list(0)
+          } else {
+            get_list(params.get('list'))
+          }
           break
         }
       }
@@ -135,10 +137,6 @@ function get_list(c){
 
 function make_list(sig){
   let i = 0;
-
-  if(fname.length == 1){
-    get_list(0)
-  }
 
   if(sig == -1){
     mlist.innerHTML = "";
