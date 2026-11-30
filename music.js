@@ -187,6 +187,18 @@ const list = document.getElementById('on_list');
 const lists = document.getElementById('lists')
 const but = document.getElementById('buttons')
 const urlcopy = document.getElementById('url_copy')
+
+//クエリパラメータ指定再生
+if (params.get('mcnt') != null && params.get('list') != null)
+{
+  if (fname.length > params.get('mcnt')){
+    if (params.get('mname') == null || params.get('mname') == musictitle[params.get('mcnt')]) {
+        cnt = params.get('mcnt')
+        play_music()
+    }
+  }
+}
+
 function slide_list(b,list,data){
   let i = 0
   if(b > 0){
@@ -705,7 +717,7 @@ function url_copy(){
 }
 
 function make_url(mcnt){
-  copyToClipboard(location.origin+location.pathname+'?list='+lsig+'&mcnt='+mcnt+'&mname='+fname[mcnt])
+  copyToClipboard(location.origin+location.pathname+'?list='+lsig+'&mcnt='+mcnt+'&mname='+musictitle[mcnt])
 }
 
 async function copyToClipboard(text) {
