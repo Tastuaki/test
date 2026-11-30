@@ -27,23 +27,18 @@ function get_index(){
   xhr.open('get', 'https://raw.githubusercontent.com/Tastuaki/OPED/main/p/list');
   xhr.send();
   let i = 0;
-  let n = 0;
   xhr.onreadystatechange = function() {
     if( xhr.readyState === 4 && xhr.status === 200) {
       lname = this.responseText.split('\n').filter(item => item !== "")
       var ll = lname.length
-      while(true){
+      for(let n = 0; n < ll; n++){
         lname[n] = lname[n].replace("undefined","");
         lname[n] = encodeURIComponent(lname[n])
-        n += 1
-        if(n == ll){
-          if (params.get('list') && ll > parseInt(params.get('list'))){
-            get_list(parseInt(params.get('list')))
-          } else {
-            get_list(0)
-          }
-          break
-        }
+      }
+      if (params.get('list') && ll > parseInt(params.get('list'))){
+        get_list(parseInt(params.get('list')))
+      } else {
+        get_list(0)
       }
     }
   }
@@ -60,11 +55,9 @@ function get_list(c){
   xhr.onreadystatechange = function() {
     var data = [""];
     if( xhr.readyState === 4 && xhr.status === 200) {
-      data = this.responseText;
+      fname = this.responseText.split("\n").filter(item => item !== "");
 
-      let i = 0;
       let j = 0;
-      let n = 0;
       var sig = 0;
       var dsig = 0;
       var l = data.length;
@@ -72,25 +65,21 @@ function get_list(c){
       titletext.length = 0
       animetitle.length = 0
       musictitle.length = 0
-      while(true){
-        fname[n] += data[i];
-        if(fname[n].includes("\n")){
-          fname[n] = fname[n].replace("undefined","");
-          fname[n] = fname[n].slice(0,-1);
-          titletext[n] = fname[n]
-          for(j=0; j < btext.length; j++){
-            while (titletext[n].includes(btext[j])){
-              titletext[n] = titletext[n].replace(btext[j],ctext[j]);
-            }
+      for(let n = 0; n < ll; n++){
+        fname[n] = fname[n].replace("undefined","");
+        titletext[n] = fname[n]
+        for(j=0; j < btext.length; j++){
+          while (titletext[n].includes(btext[j])){
+            titletext[n] = titletext[n].replace(btext[j],ctext[j]);
           }
-          dsig = titletext[n].lastIndexOf("))")
-          sig = titletext[n].lastIndexOf("(")
-          if(dsig != -1){
-            dsig = sig
-            sig = titletext[n].slice(0,sig).lastIndexOf("(")
-            if(sig == -1){
-              sig = dsig
-            }
+        }
+        dsig = titletext[n].lastIndexOf("))")
+        sig = titletext[n].lastIndexOf("(")
+        if(dsig != -1){
+          dsig = sig
+          sig = titletext[n].slice(0,sig).lastIndexOf("(")
+          if(sig == -1){
+            sig = dsig
           }
           switch(c){
             case 2:
@@ -118,15 +107,10 @@ function get_list(c){
               break;
           }
           fname[n] = encodeURIComponent(fname[n]);
-          n += 1;
-        }
-        i += 1;
-        if(i == l){
-          const mlist =  document.getElementById('mlist');
-          make_list(-1)
-          break;
         }
       }
+      const mlist =  document.getElementById('mlist');
+      make_list(-1)
       bfname = fname.concat();
       btitletext = titletext.concat();
       bmusictitle = musictitle.concat();
