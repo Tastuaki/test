@@ -80,6 +80,7 @@ function get_list(c){
           if(sig == -1){
             sig = dsig
           }
+        }
           switch(c){
             case 2:
             case 4:
@@ -106,7 +107,6 @@ function get_list(c){
               break;
           }
           fname[n] = encodeURIComponent(fname[n]);
-        }
       }
       const mlist =  document.getElementById('mlist');
       make_list(-1)
